@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+.titre {
+    font-family: 'Playfair Display', serif;
+}
