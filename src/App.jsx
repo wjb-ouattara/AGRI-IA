@@ -5,13 +5,11 @@ import Analysis from "../src/pages/Analysis.jsx";
 import Predict from "../src/pages/Predict.jsx";
 import About from "../src/pages/About.jsx";
 import Technique from "../src/pages/Technique.jsx";
-import Niveau_1 from "../src/pages/Level1.jsx";
-import Niveau_2 from "../src/pages/Niveau_2.jsx";
-import Niveau_3 from "../src/pages/Niveau_3.jsx"; 
+import Level1 from "../src/pages/Level1.jsx";
+import Level2 from "../src/pages/Level2.jsx";
+import Level3 from "../src/pages/Level3.jsx"; 
 import Premium from "../src/pages/Premium.jsx";
 import Fonctionnement from "./pages/Fonctionnement.jsx";
-import Level1 from "../src/pages/Level1.jsx";
-
 function App() {
   return (
     <BrowserRouter>
@@ -27,8 +25,8 @@ function App() {
           <Route path="/fonctionnement" element={<Fonctionnement />} />
           <Route path="/technique" element={<Technique />} />
           <Route path="/level1" element={<Level1 />} />
-          <Route path="/niveau_2" element={<Niveau_2 />} />
-          <Route path="/niveau_3" element={<Niveau_3 />} />
+          <Route path="/level2" element={<Level2 />} />
+          <Route path="/level3" element={<Level3 />} />
           <Route path="/premium" element={<Premium />} />
         </Route>
 

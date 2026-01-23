@@ -1,272 +1,454 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { MapPin, Droplets, Mountain, Building2, ChevronLeft, ChevronRight, Check } from "lucide-react";
 
-const Level1 = ()=> {
+const Level1 = () => {
   const [step, setStep] = useState(1);
   const totalSteps = 5;
-  const [soilType, setSoilType] = useState(null);
-  const [water_retention, setWaterRetention] = useState(null);
-  const [zoneType, setZoneType] = useState(null);
-  const [areaType, setAreaType] = useState(null);
   const [formData, setFormData] = useState({
-  soil_type: null,
-  water_retention: null,
-  zone_type: null,
-  area_type: null,
-  latitude: "",
-  longitude: ""
-});
+    soil_type: null,
+    water_retention: null,
+    zone_type: null,
+    area_type: null,
+    latitude: "",
+    longitude: ""
+  });
 
-const canGoNext = () => {
-  if (step === 1) return formData.soil_type;
-  if (step === 2) return formData.water_retention;
-  if (step === 3) return formData.area_type;
-  if (step === 4) return formData.zone_type;
-  if (step === 5) return formData.latitude && formData.longitude;
-};
-
-
+  const canGoNext = () => {
+    if (step === 1) return formData.soil_type;
+    if (step === 2) return formData.water_retention;
+    if (step === 3) return formData.area_type;
+    if (step === 4) return formData.zone_type;
+    if (step === 5) return formData.latitude && formData.longitude;
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-6 py-20">
-      <h1 className="text-3xl font-bold text-center mb-4">
-        Analyse simplifiée du sol
-      </h1>
-
-      <p className="text-center text-gray-600 mb-8">
-        Répondez à quelques questions simples pour obtenir une recommandation.
-      </p>
-
-      {/* Progress bar */}
-      <div className="max-w-xl mx-auto mb-8">
-        <div className="w-full bg-gray-200 rounded-full h-3">
-          <div
-            className="bg-green-600 h-3 rounded-full transition-all"
-            style={{ width: `${(step / totalSteps) * 100}%` }}
-          ></div>
+    <div className="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-amber-50 py-12 px-4">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="inline-block bg-emerald-100 text-emerald-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+            Niveau 1 - Débutant
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            Analyse Simplifiée du Sol
+          </h1>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            Répondez à quelques questions simples pour obtenir une recommandation personnalisée
+          </p>
         </div>
-      </div>
 
-      {/* Form */}
-      <div className="max-w-xl mx-auto bg-white p-6 rounded-xl shadow">
-        {step === 1 && (
-          <>
-            <h3 className="font-semibold mb-4">Quel est le type de votre sol ?</h3>
-            <div className="space-x-3">
-              <button
-                onClick={() => {
-                  setSoilType("sableux")
-                  setFormData({ ...formData, soil_type: "sableux" });
-                }}
-                className={`px-4 py-2 rounded text-white
-                  ${soilType === "sableux"
-                    ? "bg-amber-700 ring-4 ring-amber-300"
-                    : "bg-amber-600"}`} 
-              >
-                Sableux
-              </button>
-              <button
-                  onClick={() => {
-                    setSoilType("argileux");
-                    setFormData({ ...formData, soil_type: "argileux" });
-                  }}
-                  className={`px-4 py-2 rounded text-white
-                    ${soilType === "argileux"
-                      ? "bg-red-800 ring-4 ring-red-300"
-                      : "bg-red-700"}`}
+        {/* Progress Bar */}
+        <div className="mb-12">
+          <div className="flex justify-between mb-3">
+            <span className="text-sm font-semibold text-gray-700">
+              Question {step} sur {totalSteps}
+            </span>
+            <span className="text-sm font-semibold text-emerald-600">
+              {Math.round((step / totalSteps) * 100)}% complété
+            </span>
+          </div>
+          <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+            <div
+              className="bg-gradient-to-r from-emerald-500 to-teal-500 h-3 rounded-full transition-all duration-500 ease-out relative"
+              style={{ width: `${(step / totalSteps) * 100}%` }}
+            >
+              <div className="absolute inset-0 bg-white/30 animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+
+        {/* Form Card */}
+        <div className="bg-white rounded-2xl shadow-2xl p-8 md:p-12 border border-gray-100">
+          {/* Step 1 - Type de Sol */}
+          {step === 1 && (
+            <div className="space-y-8">
+              <div className="flex items-start gap-4">
+                <div className="bg-gradient-to-br from-amber-500 to-orange-600 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Mountain className="w-7 h-7 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Quel est le type de votre sol ?
+                  </h3>
+                  <p className="text-gray-600">
+                    Regardez la couleur et la texture de la terre de votre terrain
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-4">
+                <button
+                  onClick={() => setFormData({ ...formData, soil_type: "sableux" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.soil_type === "sableux"
+                      ? "border-amber-500 bg-amber-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-amber-300 hover:shadow-md"
+                  }`}
                 >
-                  Argileux
+                  {formData.soil_type === "sableux" && (
+                    <div className="absolute -top-3 -right-3 bg-amber-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="bg-gradient-to-br from-amber-400 to-yellow-600 w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                    🏖️
+                  </div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Sableux</h4>
+                  <p className="text-sm text-gray-600">Sol léger, granuleux, de couleur claire</p>
                 </button>
 
+                <button
+                  onClick={() => setFormData({ ...formData, soil_type: "argileux" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.soil_type === "argileux"
+                      ? "border-red-500 bg-red-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-red-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.soil_type === "argileux" && (
+                    <div className="absolute -top-3 -right-3 bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="bg-gradient-to-br from-red-500 to-rose-700 w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                    🧱
+                  </div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Argileux</h4>
+                  <p className="text-sm text-gray-600">Sol compact, collant, rouge-brun</p>
+                </button>
+
+                <button
+                  onClick={() => setFormData({ ...formData, soil_type: "noir" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.soil_type === "noir"
+                      ? "border-gray-700 bg-gray-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-gray-400 hover:shadow-md"
+                  }`}
+                >
+                  {formData.soil_type === "noir" && (
+                    <div className="absolute -top-3 -right-3 bg-gray-700 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="bg-gradient-to-br from-gray-700 to-gray-900 w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                    🌑
+                  </div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Noir</h4>
+                  <p className="text-sm text-gray-600">Sol riche, sombre, humifère</p>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2 - Rétention d'eau */}
+          {step === 2 && (
+            <div className="space-y-8">
+              <div className="flex items-start gap-4">
+                <div className="bg-gradient-to-br from-blue-500 to-cyan-600 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Droplets className="w-7 h-7 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Rétention d'eau après la pluie ?
+                  </h3>
+                  <p className="text-gray-600">
+                    Combien de temps l'eau reste-t-elle visible sur le sol ?
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-4">
+                <button
+                  onClick={() => setFormData({ ...formData, water_retention: "faible" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.water_retention === "faible"
+                      ? "border-amber-500 bg-amber-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-amber-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.water_retention === "faible" && (
+                    <div className="absolute -top-3 -right-3 bg-amber-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="text-4xl mb-4">☀️</div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Faible</h4>
+                  <p className="text-sm text-gray-600">L'eau disparaît rapidement (1-2h)</p>
+                </button>
+
+                <button
+                  onClick={() => setFormData({ ...formData, water_retention: "moyen" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.water_retention === "moyen"
+                      ? "border-yellow-500 bg-yellow-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-yellow-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.water_retention === "moyen" && (
+                    <div className="absolute -top-3 -right-3 bg-yellow-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="text-4xl mb-4">⛅</div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Moyenne</h4>
+                  <p className="text-sm text-gray-600">L'eau reste quelques heures (3-6h)</p>
+                </button>
+
+                <button
+                  onClick={() => setFormData({ ...formData, water_retention: "forte" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.water_retention === "forte"
+                      ? "border-blue-500 bg-blue-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-blue-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.water_retention === "forte" && (
+                    <div className="absolute -top-3 -right-3 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="text-4xl mb-4">💧</div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Forte</h4>
+                  <p className="text-sm text-gray-600">L'eau stagne longtemps (+12h)</p>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3 - Zone */}
+          {step === 3 && (
+            <div className="space-y-8">
+              <div className="flex items-start gap-4">
+                <div className="bg-gradient-to-br from-emerald-500 to-teal-600 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Mountain className="w-7 h-7 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Type de zone ?
+                  </h3>
+                  <p className="text-gray-600">
+                    Décrivez l'humidité générale de votre terrain
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-4">
+                <button
+                  onClick={() => setFormData({ ...formData, area_type: "sèche" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.area_type === "sèche"
+                      ? "border-amber-500 bg-amber-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-amber-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.area_type === "sèche" && (
+                    <div className="absolute -top-3 -right-3 bg-amber-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="text-4xl mb-4">🏜️</div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Zone Sèche</h4>
+                  <p className="text-sm text-gray-600">Peu d'humidité, sol souvent sec</p>
+                </button>
+
+                <button
+                  onClick={() => setFormData({ ...formData, area_type: "humide" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.area_type === "humide"
+                      ? "border-emerald-500 bg-emerald-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-emerald-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.area_type === "humide" && (
+                    <div className="absolute -top-3 -right-3 bg-emerald-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="text-4xl mb-4">🌿</div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Zone Humide</h4>
+                  <p className="text-sm text-gray-600">Humidité régulière, végétation dense</p>
+                </button>
+
+                <button
+                  onClick={() => setFormData({ ...formData, area_type: "inondable" })}
+                  className={`group relative p-6 rounded-xl border-2 transition-all duration-300 ${
+                    formData.area_type === "inondable"
+                      ? "border-blue-500 bg-blue-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-blue-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.area_type === "inondable" && (
+                    <div className="absolute -top-3 -right-3 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="text-4xl mb-4">🌊</div>
+                  <h4 className="font-bold text-lg text-gray-900 mb-2">Inondable</h4>
+                  <p className="text-sm text-gray-600">Zone susceptible aux inondations</p>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4 - Région */}
+          {step === 4 && (
+            <div className="space-y-8">
+              <div className="flex items-start gap-4">
+                <div className="bg-gradient-to-br from-purple-500 to-pink-600 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Building2 className="w-7 h-7 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Type de région ?
+                  </h3>
+                  <p className="text-gray-600">
+                    Votre terrain est-il en zone rurale ou urbaine ?
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <button
+                  onClick={() => setFormData({ ...formData, zone_type: "rurale" })}
+                  className={`group relative p-8 rounded-xl border-2 transition-all duration-300 ${
+                    formData.zone_type === "rurale"
+                      ? "border-green-500 bg-green-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-green-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.zone_type === "rurale" && (
+                    <div className="absolute -top-3 -right-3 bg-green-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="text-5xl mb-4">🌾</div>
+                  <h4 className="font-bold text-xl text-gray-900 mb-2">Zone Rurale</h4>
+                  <p className="text-sm text-gray-600">Campagne, village, zone agricole</p>
+                </button>
+
+                <button
+                  onClick={() => setFormData({ ...formData, zone_type: "urbaine" })}
+                  className={`group relative p-8 rounded-xl border-2 transition-all duration-300 ${
+                    formData.zone_type === "urbaine"
+                      ? "border-indigo-500 bg-indigo-50 shadow-lg scale-105"
+                      : "border-gray-200 hover:border-indigo-300 hover:shadow-md"
+                  }`}
+                >
+                  {formData.zone_type === "urbaine" && (
+                    <div className="absolute -top-3 -right-3 bg-indigo-500 text-white w-8 h-8 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5" />
+                    </div>
+                  )}
+                  <div className="text-5xl mb-4">🏙️</div>
+                  <h4 className="font-bold text-xl text-gray-900 mb-2">Zone Urbaine</h4>
+                  <p className="text-sm text-gray-600">Ville, périphérie urbaine</p>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 5 - GPS */}
+          {step === 5 && (
+            <div className="space-y-8">
+              <div className="flex items-start gap-4">
+                <div className="bg-gradient-to-br from-red-500 to-orange-600 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-7 h-7 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Coordonnées GPS
+                  </h3>
+                  <p className="text-gray-600">
+                    Aidez-nous à localiser précisément votre terrain
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-4 max-w-md mx-auto">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Latitude
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: 33.5731"
+                    value={formData.latitude}
+                    onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Longitude
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex: -7.5898"
+                    value={formData.longitude}
+                    onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mt-6">
+                  <p className="text-sm text-blue-800">
+                    💡 <strong>Astuce :</strong> Utilisez Google Maps pour trouver vos coordonnées GPS
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Navigation Buttons */}
+          <div className="flex justify-between mt-12 pt-8 border-t border-gray-200">
+            {step > 1 ? (
               <button
-                onClick={() => {
-                  setSoilType("noir");
-                  setFormData({ ...formData, soil_type: "noir" });
+                onClick={() => setStep(step - 1)}
+                className="flex items-center gap-2 px-6 py-3 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition-all duration-300 font-semibold"
+              >
+                <ChevronLeft className="w-5 h-5" />
+                Retour
+              </button>
+            ) : (
+              <div></div>
+            )}
+
+            {step < totalSteps ? (
+              <button
+                disabled={!canGoNext()}
+                onClick={() => setStep(step + 1)}
+                className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
+                  canGoNext()
+                    ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-700 hover:to-teal-700 hover:scale-105 shadow-lg"
+                    : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                }`}
+              >
+                Suivant
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            ) : (
+              <Link
+                to={{
+                  pathname: "/predict",
+                  state: { formData }
                 }}
-                className={`px-4 py-2 rounded text-white
-                  ${soilType === "noir"
-                    ? "bg-gray-950 ring-4 ring-gray-400"
-                    : "bg-gray-900"}`}
+                className={`flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 ${
+                  canGoNext()
+                    ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-700 hover:to-teal-700 hover:scale-105 shadow-xl"
+                    : "bg-gray-200 text-gray-400 cursor-not-allowed pointer-events-none"
+                }`}
               >
-                Noir
-              </button>
-            </div>
-          </>
-        )}
-
-        {step === 2 && (
-          <>
-            <h3>Est-ce que l’eau reste longtemps après la pluie ?</h3>
-            <div className="space-x-3 mt-4">
-              <button 
-                 onClick={() =>{
-                    setWaterRetention("faible")
-                    setFormData({ ...formData, water_retention: "faible" })}}
-                  className={`px-4 py-2 text-white rounded
-                    ${water_retention === "faible"
-                      ? "bg-amber-700 ring-4 ring-amber-300"
-                      : "bg-amber-600"}
-                    `}
-              >
-                faiblement
-              </button>
-              <button 
-                onClick={() =>{
-                    setWaterRetention("moyen"),
-                    setFormData({ ...formData, water_retention: "moyen" })}}
-              className={`px-4 py-2 text-white rounded
-                    ${water_retention === "moyen"
-                      ? "bg-yellow-200 ring-4 ring-amber-400"
-                      : "bg-yellow-300"}
-                    `}
-              >
-                modérément
-              </button>
-              <button
-                  onClick={() =>{
-                    setWaterRetention("forte"),
-                    setFormData({ ...formData, water_retention: "forte" })}}
-               className={`px-4 py-2 text-white rounded
-                    ${water_retention === "forte"
-                      ? "bg-red-300 ring-4 ring-red-500"
-                      : "bg-red-400"}
-                    `}
-                    >
-                fortement
-              </button>
-            </div>
-          </>
-        )}     
-
-        {step === 3 && (
-          <>
-            <h3> La zone  ?</h3>
-            <div className="space-x-3 mt-4">
-              <button 
-                onClick={() =>{
-                setAreaType("sèche"),
-                setFormData({ ...formData, area_type: "sèche" })}}
-              className={`px-4 py-2 text-white rounded
-                    ${areaType === "sèche"
-                      ? "bg-amber-700 ring-4 ring-amber-300"
-                      : "bg-amber-600"}
-              `}>
-                Sèche
-              </button>
-              <button
-                onClick={() =>{
-                setAreaType("humide"),
-                setFormData({ ...formData, area_type: "humide" })} }
-                className={`px-4 py-2 text-white rounded
-                    ${areaType === "humide"
-                      ? "bg-green-200 ring-4 ring-green-400"
-                      : "bg-green-300"}
-              `}>
-                Humide
-              </button>
-              <button 
-                onClick={() =>{
-                setAreaType("inondable"),
-                setFormData({ ...formData, area_type: "inondable" })}}
-                className={`px-4 py-2 text-white rounded
-                    ${areaType === "inondable"
-                      ? "bg-purple-400 ring-4 ring-purple-600"
-                      : "bg-purple-500"}
-              `}>
-                inondable
-              </button>
-            </div>
-          </>
-        )}      
-
-        {step === 4 && (
-          <>
-            <h3> Région / village ou ville ?</h3>
-            <div className="space-x-3 mt-4">
-              <button 
-                  onClick={() =>{
-                  setZoneType("rurale"),
-                  setFormData({ ...formData, zone_type: "rurale" })}}
-              className={`px-4 py-2 text-white rounded
-                    ${zoneType === "rurale"
-                      ? "bg-orange-300 ring-4 ring-amber-500"
-                      : "bg-orange-400"}
-              `}>
-                Zone rurale
-              </button>
-              <button
-                onClick={() =>{
-                setZoneType("urbaine"),
-                setFormData({ ...formData, zone_type: "urbaine" })}}
-               className={`px-4 py-2 text-white rounded
-                    ${zoneType === "urbaine"
-                      ? "bg-pink-300 ring-4 ring-pink-500"
-                      : "bg-pink-400"}
-              `}>
-                Zone urbaine
-              </button>
-            </div>
-          </>
-        )}  
-
-        {step === 5 && (
-          <>
-            <h3> Coordonnées GPS</h3>
-            <div className="space-x-3 mt-4">
-              <input
-                type="text"
-                placeholder="Latitude"
-                onChange={(e) =>
-                  setFormData({ ...formData, latitude: e.target.value })
-                }
-                className="border-[1px] outline-none p-2 rounded w-40"
-              />
-              <input
-                type="text"
-                placeholder="Longitude"
-                onChange={(e) =>
-                    setFormData({ ...formData, longitude: e.target.value })
-                  }
-                className="border-[1px] outline-none p-2 rounded w-40 "
-              />
-            </div>
-          </>
-        )}                 
-        
-
-        {/* Boutons navigation */}
-        <div className="flex justify-between mt-6">
-          {step > 1 && (
-            <button
-              onClick={() => setStep(step - 1)}
-              className="text-white p-2 rounded bg-amber-600 flex items-center gap-2"
-            >
-              <span className="text-2xl">←</span>
-              <span>Retour </span>
-            </button>
-          )}
-
-          {step < totalSteps && (
-            <button
-              disabled={!canGoNext()}
-              onClick={() => setStep(step + 1)}
-              className={`
-                ${canGoNext() ? 'bg-green-600 text-white' : 'opacity-50 cursor-not-allowed'}
-                bg-green-600 text-white px-4 py-2 rounded flex items-center gap-2`}
-            >
-              <span>Suivant</span>
-              <span className="text-2xl">→</span>
-            </button>
-          )}
-
-          {step === totalSteps && (
-            <Link to='/predict' className="bg-green-700 text-white px-4 py-2 rounded">
-              Lancer la prédiction
-            </Link>
-          )}
+                🚀 Lancer la Prédiction
+                <ChevronRight className="w-5 h-5" />
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </div>
   );
-}
+};
+
 export default Level1;

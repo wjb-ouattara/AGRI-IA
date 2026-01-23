@@ -5,18 +5,14 @@ import Footer from "../components/Footer";
 export default function MainLayout() {
   return (
     <div className="min-h-screen flex flex-col">
-      
-      {/* Navbar */}
       <Navbar />
-
-      {/* Contenu des pages */}
-      <main className="flex-grow container mx-auto p-6">
+      
+      {/* Padding top pour compenser la navbar fixe */}
+      <main className="flex-grow pt-20">
         <Outlet />
       </main>
 
-      {/* Footer */}
       <Footer />
-      
     </div>
   );
 }

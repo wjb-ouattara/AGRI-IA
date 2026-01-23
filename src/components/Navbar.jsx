@@ -1,16 +1,65 @@
 import { Link } from "react-router-dom";
+import { Leaf, Home, TrendingUp, Settings, BookOpen, Info, Crown } from "lucide-react";
 
 export default function Navbar() {
   return (
-    <nav className="bg-green-700 text-white p-4 z-300 fixed w-full top-0 left-0 shadow-[0_4px_10px_rgba(0,0,0,0.5)] border-b border-[rgba(255,255,255,0.2)]">
-      <div className="flex justify-between titre items-center"> 
-        <Link to="/" className="font-bold"><span className="text-4xl pl-1">🌱</span> <span className="text-3xl">SmartAgri</span></Link>
-        <Link to="/">Accueil</Link>
-        <Link to="/predict">Prédiction</Link>
-        <Link to="/fonctionnement">Fonctionnement</Link>
-        <Link to="/technique">Conseils Agricoles</Link>
-        <Link to="/about"><span className="pr-1">À propos</span></Link>
-        <Link to="/premium">Offre Premium</Link>
+    <nav className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 text-white shadow-2xl fixed w-full top-0 left-0 z-50 border-b border-emerald-500/30">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex justify-between items-center h-20">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-3 hover:scale-105 transition-transform duration-300">
+            <div className="bg-white/20 backdrop-blur-sm p-2 rounded-xl">
+              <Leaf className="w-8 h-8 text-white" />
+            </div>
+            <span className="text-3xl font-bold tracking-tight">SmartAgri</span>
+          </Link>
+
+          {/* Menu */}
+          <div className="hidden md:flex items-center gap-1">
+            <Link 
+              to="/" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <Home className="w-4 h-4" />
+              Accueil
+            </Link>
+            <Link 
+              to="/predict" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <TrendingUp className="w-4 h-4" />
+              Prédiction
+            </Link>
+            <Link 
+              to="/fonctionnement" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <Settings className="w-4 h-4" />
+              Fonctionnement
+            </Link>
+            <Link 
+              to="/technique" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <BookOpen className="w-4 h-4" />
+              Conseils
+            </Link>
+            <Link 
+              to="/about" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <Info className="w-4 h-4" />
+              À propos
+            </Link>
+            <Link 
+              to="/premium" 
+              className="flex items-center gap-2 px-4 py-2 ml-2 bg-amber-500 rounded-lg hover:bg-amber-600 transition-all duration-300 font-bold shadow-lg hover:scale-105"
+            >
+              <Crown className="w-4 h-4" />
+              Premium
+            </Link>
+          </div>
+        </div>
       </div>
     </nav>
   );
