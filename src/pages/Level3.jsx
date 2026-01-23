@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Flask, Droplets, Wind, Sun, ChevronLeft, ChevronRight, Check, Info, Microscope } from "lucide-react";
+import {FlaskConical, Droplets, Wind, Sun, ChevronLeft, ChevronRight, Check, Info, Microscope } from "lucide-react";
 
 const Level3 = () => {
   const [step, setStep] = useState(1);
@@ -77,7 +77,7 @@ const Level3 = () => {
             <div className="space-y-8">
               <div className="flex items-start gap-4">
                 <div className="bg-gradient-to-br from-blue-500 to-indigo-600 w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Flask className="w-7 h-7 text-white" />
+                  <FlaskConical className="w-7 h-7 text-white" />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">
