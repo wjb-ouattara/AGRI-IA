@@ -24,9 +24,14 @@ export default function Navbar() {
               Accueil
             </Link>
             <Link 
+              to="/dashboard" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium">
+              <LayoutDashboard className="w-4 h-4" />
+              Tableau de bord
+            </Link>
+            <Link 
               to="/predict" 
-              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
-            >
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium">
               <TrendingUp className="w-4 h-4" />
               Prédiction
             </Link>
@@ -42,7 +47,27 @@ export default function Navbar() {
               className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
             >
               <BookOpen className="w-4 h-4" />
-              Conseils
+              Conseils agricoles
+            </Link>
+
+            <Link 
+              to="/blog" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium">
+              Blog
+            </Link>
+            <Link 
+              to="/faq" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <HelpCircle className="w-4 h-4" />
+              FAQ
+            </Link>
+             <Link 
+              to="/contact" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Contact
             </Link>
             <Link 
               to="/about" 
