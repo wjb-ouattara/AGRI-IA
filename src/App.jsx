@@ -1,37 +1,44 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
-import Home from "../src/pages/Home.jsx"
-import Analysis from "../src/pages/Analysis.jsx";
-import Predict from "../src/pages/Predict.jsx";
-import About from "../src/pages/About.jsx";
-import Technique from "../src/pages/Technique.jsx";
-import Level1 from "../src/pages/Level1.jsx";
-import Level2 from "../src/pages/Level2.jsx";
-import Level3 from "../src/pages/Level3.jsx"; 
-import Premium from "../src/pages/Premium.jsx";
-import Fonctionnement from "./pages/Fonctionnement.jsx";
+import Home from "./pages/Home";
+import Level1 from "./pages/Level1";
+import Level2 from "./pages/Level2";
+import Level3 from "./pages/Level3";
+import Predict from "./pages/Predict";
+import CropDetails from "./pages/cropDetails";
+import Fonctionnement from "./pages/Fonctionnement";
+import Technique from "./pages/Technique";
+import About from "./pages/About";
+import Premium from "./pages/Premium";
+import Dashboard from "./pages/Dashboard";
+import Blog from "./pages/Blog";
+import BlogArticle from "./pages/BlogArticle";
+import FAQ from "./pages/FAQ";
+import Contact from "./pages/Contact";
+
 function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
-
-        {/* Layout global */}
-        <Route element={<MainLayout />}>
-
-          <Route path="/" element={<Home />} />
-          <Route path="/predict" element={<Predict />} />
-          <Route path="/analysis" element={<Analysis />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/fonctionnement" element={<Fonctionnement />} />
-          <Route path="/technique" element={<Technique />} />
-          <Route path="/level1" element={<Level1 />} />
-          <Route path="/level2" element={<Level2 />} />
-          <Route path="/level3" element={<Level3 />} />
-          <Route path="/premium" element={<Premium />} />
+        <Route path="/" element={<MainLayout />}>
+          <Route index element={<Home />} />
+          <Route path="level1" element={<Level1 />} />
+          <Route path="level2" element={<Level2 />} />
+          <Route path="level3" element={<Level3 />} />
+          <Route path="predict" element={<Predict />} />
+          <Route path="crop-details/:cropName" element={<CropDetails />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="fonctionnement" element={<Fonctionnement />} />
+          <Route path="technique" element={<Technique />} />
+          <Route path="blog" element={<Blog />} />
+          <Route path="blog/:articleId" element={<BlogArticle />} />
+          <Route path="faq" element={<FAQ />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="about" element={<About />} />
+          <Route path="premium" element={<Premium />} />
         </Route>
-
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
 

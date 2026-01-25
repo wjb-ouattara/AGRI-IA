@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Leaf, Home, TrendingUp, Settings, BookOpen, Info, Crown } from "lucide-react";
+import { Leaf, Home, TrendingUp, Settings, BookOpen, Info, Crown, LayoutDashboard, MessageCircle, HelpCircle } from "lucide-react";
 
 export default function Navbar() {
   return (
@@ -24,9 +24,14 @@ export default function Navbar() {
               Accueil
             </Link>
             <Link 
+              to="/dashboard" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium">
+              <LayoutDashboard className="w-4 h-4" />
+              Dashboard
+            </Link>
+            <Link 
               to="/predict" 
-              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
-            >
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium">
               <TrendingUp className="w-4 h-4" />
               Prédiction
             </Link>
@@ -35,7 +40,7 @@ export default function Navbar() {
               className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
             >
               <Settings className="w-4 h-4" />
-              Fonctionnement
+              Settings
             </Link>
             <Link 
               to="/technique" 
@@ -44,12 +49,32 @@ export default function Navbar() {
               <BookOpen className="w-4 h-4" />
               Conseils
             </Link>
+
+            <Link 
+              to="/blog" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium">
+              Blog
+            </Link>
+            <Link 
+              to="/faq" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <HelpCircle className="w-4 h-4" />
+              FAQ
+            </Link>
+             <Link 
+              to="/contact" 
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Contact
+            </Link>
             <Link 
               to="/about" 
               className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
             >
               <Info className="w-4 h-4" />
-              À propos
+              About
             </Link>
             <Link 
               to="/premium" 
