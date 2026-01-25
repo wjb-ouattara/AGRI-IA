@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Leaf, Home, TrendingUp, Settings, BookOpen, Info, Crown } from "lucide-react";
+import { Leaf, Home, TrendingUp, Settings, BookOpen, Info, Crown, LayoutDashboard, MessageCircle, HelpCircle } from "lucide-react";
 
 export default function Navbar() {
   return (
@@ -27,7 +27,7 @@ export default function Navbar() {
               to="/dashboard" 
               className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium">
               <LayoutDashboard className="w-4 h-4" />
-              Tableau de bord
+              Dashboard
             </Link>
             <Link 
               to="/predict" 
@@ -40,14 +40,14 @@ export default function Navbar() {
               className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
             >
               <Settings className="w-4 h-4" />
-              Fonctionnement
+              Settings
             </Link>
             <Link 
               to="/technique" 
               className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
             >
               <BookOpen className="w-4 h-4" />
-              Conseils agricoles
+              Conseils
             </Link>
 
             <Link 
@@ -74,7 +74,7 @@ export default function Navbar() {
               className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-white/10 transition-all duration-300 font-medium"
             >
               <Info className="w-4 h-4" />
-              À propos
+              About
             </Link>
             <Link 
               to="/premium" 
